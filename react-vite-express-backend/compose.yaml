@@ -1,0 +1,14 @@
+services:
+  backend:
+    image: react-express-backend:v1
+    container_name: express-backend
+    expose:
+      - "5000"
+
+  frontend:
+    image: react-express-frontend:v1
+    container_name: react-frontend
+    ports:
+      - "127.0.0.1:8081:80"
+    depends_on:
+      - backend
